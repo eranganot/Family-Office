@@ -11,9 +11,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@trpc/server": "^11.18.0",
+    "@trpc/server": "^11.31.3",
     "@wealthos/domain": "*",
-    "superjson": "^2.2.0",
+    "superjson": "^2.2.7",
     "zod": "^4.6.7",
     "@wealthos/db": "*",
     "@wealthos/ingestion": "*",
