@@ -2,6 +2,8 @@
 
 > Read this first in any new session. Update after every meaningful change.
 
+> _Weekly status review **2026-12-21**: no commits on `main` since 2026-11-16; prod `/api/health` serves `40c11eb` = main, DB ok (checked 12-21); E2E smoke green daily (last 2026-12-20). Ages updated; `il-2027.ts` still not seeded and the fallback starts in 11 days. This review PR (#18) is 3 weeks old; Dependabot #20 (minor/patch, 12-20) is new._
+
 > _Weekly status review **2026-12-14**: no commits on `main` since 2026-11-16; prod `/api/health` serves `40c11eb` = main, DB ok (checked 12-14). Ages updated; `il-2027.ts` still not seeded and the fallback starts in 18 days. This review PR (#18) is 2 weeks old._
 
 > _Weekly status review **2026-12-07**: no commits on `main` since 2026-11-16; prod `/api/health` serves `40c11eb` = main, DB ok; E2E smoke green (2026-12-06). Ages updated; the 2027 tax row's verify-by was replaced, because the old grep matched comments in the 2025/2026 files and could never say "not seeded"._
@@ -14,16 +16,16 @@ _Dates are when the item was FIRST flagged, carried forward, never reset. Open >
 
 | first flagged | age | item | verify-by |
 |---|---|---|---|
-| 2026-08-02 | **19 weeks — BLOCKING** | 🔴 **Owner QA on sessions 32–33 has not happened** (M41 #6 surplus→deployment, phase-gate alignment, verification honesty, per-item attribution, goals in health score, M43 Hebrew audit). Start with M41 #6 — **its expected answer is a REFUSAL**. Or write here that it ships unverified. | Eran only (live QA). |
-| 2026-11-16 | **4 weeks — BLOCKING** | ⚠️ **Confirm `wealthos-worker` came back after the 2026-11-15 wrong-project apply** (the AdaptiveFit `railway.ts` was applied here and deleted `wealthos-web`, `wealthos-worker`, `function-bun`; `f981710` is the rebuild config). Web is back (health 200 on `40c11eb`, re-checked 11-30); the worker has no public endpoint. Verify by: Railway → project `vivacious-presence` → production → `wealthos-worker` exists, Cron Schedule `0 6 * * *`, restart Never, `DATABASE_URL` present, a run at 06:00 UTC under Deployments. If missing, recreate from `.railway/railway.ts` (`railway status` must name vivacious-presence before `railway config apply`). _(Row from the unmerged 11-16 review branch `docs/wo-status-reviews`.)_ | Eran only (Railway dashboard). |
-| 2026-11-30 | 2 weeks (takes effect 2027-01-01, 18 days away) | IL **2027** tax rules are not seeded. From 2027-01-01 allocation/strategy/scenarios fall back to 2026 rules with an amber notice (WO-1, `ee48648`). Seed + sign off 2027 when figures are published. | `ls packages/registry/src/seed-data/il-2027.ts` exists (2026-12-07 and 2026-12-14: it does not; only `il-2025.ts` and `il-2026.ts`) |
+| 2026-08-02 | **20 weeks — BLOCKING** | 🔴 **Owner QA on sessions 32–33 has not happened** (M41 #6 surplus→deployment, phase-gate alignment, verification honesty, per-item attribution, goals in health score, M43 Hebrew audit). Start with M41 #6 — **its expected answer is a REFUSAL**. Or write here that it ships unverified. | Eran only (live QA). |
+| 2026-11-16 | **5 weeks — BLOCKING** | ⚠️ **Confirm `wealthos-worker` came back after the 2026-11-15 wrong-project apply** (the AdaptiveFit `railway.ts` was applied here and deleted `wealthos-web`, `wealthos-worker`, `function-bun`; `f981710` is the rebuild config). Web is back (health 200 on `40c11eb`, re-checked 11-30); the worker has no public endpoint. Verify by: Railway → project `vivacious-presence` → production → `wealthos-worker` exists, Cron Schedule `0 6 * * *`, restart Never, `DATABASE_URL` present, a run at 06:00 UTC under Deployments. If missing, recreate from `.railway/railway.ts` (`railway status` must name vivacious-presence before `railway config apply`). _(Row from the unmerged 11-16 review branch `docs/wo-status-reviews`.)_ | Eran only (Railway dashboard). |
+| 2026-11-30 | **3 weeks — BLOCKING (takes effect 2027-01-01, 11 days away)** | IL **2027** tax rules are not seeded. From 2027-01-01 allocation/strategy/scenarios fall back to 2026 rules with an amber notice (WO-1, `ee48648`). Seed + sign off 2027 when figures are published. | `ls packages/registry/src/seed-data/il-2027.ts` exists (2026-12-07, 12-14 and 12-21: it does not; only `il-2025.ts` and `il-2026.ts`) |
 | 2026-08-02 | **CLOSED 2026-11-30** | ✅ `runAllocation` ready-gate test gap — closed by WO-4 (`abe7a5b`, `packages/api/test/allocation-gate-integration.test.ts`, real Postgres, mutation-checked). | — |
 | 2026-08-03 | **CLOSED 2026-11-30** | ✅ Untracked `e2e.yml` + `docs/SMOKE-M37/38a/38b/38c.md` — committed by WO-2 (`43d9ce3`); E2E secrets set; smoke green daily. | — |
 | 2026-08-03 | **CLOSED 2026-11-30** | ✅ Four duplicate-message commits (`ce40f8e`→`5c0741a`) — history, not fixable without rewriting `main` (never force-push). Every commit since (WO-1…7, PRs #11/#12/#15) has a distinct message. | — |
 | 2026-07-28 | **CLOSED — it was never open** | ✅ "Verify IL 2025/2026 tax matrices and flip `ownerReviewed`" — owner signed off 2026-07-29 (see "Tax figures signed off" below); seeds carry `ownerReviewed: true, ownerReviewedAt: 2026-07-29`. | — |
 | 2026-10-05 | **CLOSED 2026-10-12** | ✅ `.git/index.lock` gone. | — |
 
-Open Dependabot PRs: #2/#3/#4 (Actions majors, since 2026-11-08), #17 (minor/patch, 2026-11-29).
+Open Dependabot PRs: #2/#3/#4 (Actions majors, since 2026-11-08), #20 (minor/patch, 2026-12-20; #17 is no longer open).
 
 ---
 
